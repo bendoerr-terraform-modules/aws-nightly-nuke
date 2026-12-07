@@ -46,7 +46,7 @@ jobs:
       # rot in exactly the way this job exists to detect -- a guard whose own guard is the
       # bug it hunts. Audit still records egress for review without gating the lookups.
       - name: Harden Runner
-        uses: step-security/harden-runner@351661ca32ac09a36dc5ee2d536e3128f2a3c8ed # v2.22.0
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
