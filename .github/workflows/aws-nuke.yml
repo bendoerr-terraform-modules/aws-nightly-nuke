@@ -155,7 +155,6 @@ jobs:
             mediastore.us-east-1.amazonaws.com:443
             memory-db.us-east-1.amazonaws.com:443
             mgn.us-east-1.amazonaws.com:443
-            models.lex.us-east-1.amazonaws.com:443
             monitor.iotsitewise.us-east-1.amazonaws.com:443
             monitoring.us-east-1.amazonaws.com:443
             mq.us-east-1.amazonaws.com:443
@@ -367,7 +366,6 @@ jobs:
             mediastore.us-east-1.amazonaws.com:443
             memory-db.us-east-1.amazonaws.com:443
             mgn.us-east-1.amazonaws.com:443
-            models.lex.us-east-1.amazonaws.com:443
             monitor.iotsitewise.us-east-1.amazonaws.com:443
             monitoring.us-east-1.amazonaws.com:443
             mq.us-east-1.amazonaws.com:443
