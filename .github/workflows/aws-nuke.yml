@@ -40,7 +40,7 @@ jobs:
       id-token: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -207,6 +207,20 @@ jobs:
             wafv2.us-east-1.amazonaws.com:443
             workspaces.us-east-1.amazonaws.com:443
             xray.us-east-1.amazonaws.com:443
+
+      # harden-runner stays green when its agent gives up: one allowlisted host that
+      # doesn't resolve makes it undo the whole block (step-security/harden-runner#722).
+      # So try an address that isn't allowed, before this job gets AWS credentials.
+      # Only a refusal (curl exit 7) is proof. 0 means it got out, and a timeout proves
+      # nothing. If this fails, look for "Reverted changes" in the Harden Runner log.
+      - name: Check that the egress block is on
+        run: |
+          rc=0
+          curl -ksS -o /dev/null --max-time 10 https://1.1.1.1 || rc=$?
+          if [ "$rc" -ne 7 ]; then
+            echo "::error::Egress block not proven: curl to an unlisted IP gave $rc, expected 7 (refused). Not running aws-nuke."
+            exit 1
+          fi
 
       - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
@@ -251,7 +265,7 @@ jobs:
       id-token: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -418,6 +432,16 @@ jobs:
             wafv2.us-east-1.amazonaws.com:443
             workspaces.us-east-1.amazonaws.com:443
             xray.us-east-1.amazonaws.com:443
+
+      # See the same step in the dry-run job.
+      - name: Check that the egress block is on
+        run: |
+          rc=0
+          curl -ksS -o /dev/null --max-time 10 https://1.1.1.1 || rc=$?
+          if [ "$rc" -ne 7 ]; then
+            echo "::error::Egress block not proven: curl to an unlisted IP gave $rc, expected 7 (refused). Not running aws-nuke."
+            exit 1
+          fi
 
       - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
